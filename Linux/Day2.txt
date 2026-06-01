@@ -1,0 +1,79 @@
+#Linux Day-2 Notes. (Linux file permissions and operations)
+
+
+## Commands Learned.
+cp -->copy
+-Using this command we can copy the file or directories from one destination to another or in the same directory
+-The standard structure of the command is:
+cp [options] source destination. 
+
+mv-->move or rename
+-This command is used for moving or renaming the file or directory.
+-The general syntax for the mv command is:
+mv [OPTIONS] SOURCE DESTINATION.
+
+rm-->remove or delete a file
+-It removes data completely.
+-Remove a single file: rm filename.txt
+-Remove multiple files: rm file1.txt file2.txt file3.txt
+-Remove files using wildcards: rm *.log (deletes all files ending in .log)
+
+rmdir-->remove directory
+-this command is used delete an empty folder or directory.
+-for removing the directory with its content we have to use command "rm -r directory_name"
+-Basic syntax is "rmdir [options] directory_name"
+
+rm -rf--> This is used remmove forcefully without any confirmation.
+rm -rv--> In this command -v is the verbose command and it will show what file is being deleted.
+rm -ri--> This command will ask for every file before deleting.
+
+echo with > --> this overwrites the text inside a file.
+-Creating/Overwriting: The single > operator takes the output from echo and writes it to a file.
+-If the file does not exist, it creates it.
+-If the file already exists, it completely overwrites its previous content.
+
+echo with >> --> appends to file
+-Append (>>): Adds the specified text to the end of the file. If the file does not exist, it creates a new one.
+-Example: echo "new line" >> file.txt
+
+cat, head, tail → read files
+-cat (Concatenate): Displays the entire content of a file at once.
+Usage: cat filename.txt
+Best for: Short files where you want to read everything from top to bottom.
+-head: Displays the beginning (top) of a file.
+Usage: head filename.txt (shows default first 10 lines).
+Customization: head -n 5 filename.txt shows the first 5 lines.
+-tail: Displays the end (bottom) of a file.
+Usage: tail filename.txt (shows default last 10 lines).
+Customization: tail -n 20 filename.txt shows the last 20 lines.
+
+
+grep -i → case insensitive search
+-The grep command (which stands for Global Regular Expression Print)
+-it is used to search for specific text within files.
+-By default, grep is case-sensitive. If you search for "Apple," it will ignore "apple" or "APPLE." Adding the -i flag tells the computer to be "case-insensitive."
+-Common Use Cases:
+Finding Logs: Searching for "error" in a massive server log file where it might be written as "Error" or "ERROR."
+Locating Code: Finding where a variable or function is defined without remembering exactly how you capitalized it.
+Filtering Lists: If you have a list of names and want to find "Smith," grep -i ensures you don't miss "smith."
+
+
+grep -n → show line numbers
+-The -n flag is a lifesaver when you are working with large files. While grep usually just shows you the text it found, adding -n tells you exactly where that text lives by prefixing each result with its line number.
+-Why use grep -n?
+If you are looking at a configuration file with 1,000 lines, knowing that an error exists isn't enough—you need to know which line to go to so you can fix it.
+
+
+- grep -C 1 → show context around match
+- find . -name → find file by name
+- find . -type f/d → find files or folders
+- chmod 777/644/600 → file permissions
+- nano, vim → text editors
+
+
+## Key Concepts
+- rm has no recycle bin - permanent delete
+- mv does both moving and renaming
+- chmod 600 for SSH keys
+- r=4, w=2, x=1 for permission numbers
+- pipe | sends output of one command to another
